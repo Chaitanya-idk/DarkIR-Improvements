@@ -1,0 +1,26 @@
+# options/test_darkir_lolv2.yml
+
+name: test_darkir_lolv2
+mode: test
+gpu_ids: [0]
+
+# Dataset paths
+dataset:
+  name: LOLv2
+  dataroot_low: ./datasets/LOL-v2/Real_captured/test/low
+  dataroot_high: ./datasets/LOL-v2/Real_captured/test/normal
+  phase: test
+
+# Model configuration
+model:
+  which_model: darkir
+  pretrained_path: ./models/DarkIR_allLOL.pt
+
+# Testing options
+num_workers: 4
+batch_size: 1
+save_images: true
+output_dir: ./images/results
+
+save:
+  results_dir: ./images/results

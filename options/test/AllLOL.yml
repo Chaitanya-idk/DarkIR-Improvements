@@ -1,18 +1,22 @@
-# some params are needed to work but are not really used in testing
-#### datasets
-datasets:
+# ---- DarkIR testing config (Windows/CPU safe) ----
+
+name: AllLOL_Test
+mode: test
+gpu_ids: []              # empty list → CPU mode
+distributed: false        # disable DDP completely
+
+dataset:
   name: All_LOL
   train:
-    n_workers: 4  # per GPU
-    verbose: True
+    n_workers: 4
+    verbose: True         # required even if unused
   val:
-    test_path: ./data/datasets 
+    test_path: ./data/datasets/
     batch_size_test: 1
 
-#### network structures
 network:
   name: DarkIR
-  resume_training: True
+  pretrained_path: ./models/DarkIR_allLOL.pt
   img_channels: 3
   width: 32
   middle_blk_num_enc: 2
@@ -22,11 +26,14 @@ network:
   dilations: [1, 4, 9]
   extra_depth_wise: True
 
-#### model weights
+num_workers: 2
+batch_size: 1
+save_images: true
+
+path:
+  results_root: .images/results/
+  log_root: ./logs/
+  model_root: ./models/
+
 save:
   path: ./models/DarkIR_1k_cr_mt.pt
-
-Resize: False
-
-
-
